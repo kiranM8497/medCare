@@ -4,21 +4,44 @@ from app.embeddings.embedder import Embedder
 from app.vectordb.qdrant_store import QdrantStore
 
 loader = PDFLoader()
+
 documents = loader.load_documents()
-# print("one example document",documents[0])
-print(f"\nLoaded {len(documents)} documents.")
+
+print(f"\nLoaded Documents: {len(documents)}")
+
+if documents:
+    print("\n========== SAMPLE DOCUMENT ==========")
+    print("File      :", documents[0]["file_name"])
+    print("Category  :", documents[0]["category"])
+    print("Pages     :", documents[0]["page_count"])
+    print("Characters:", len(documents[0]["text"]))
 
 chunker = DocumentChunker()
 
 chunks = chunker.chunk_documents(documents)
+
+print(f"\nCreated Chunks: {len(chunks)}")
+
+if chunks:
+    print("\n========== SAMPLE CHUNK ==========")
+    print("Chunk ID :", chunks[0]["chunk_id"])
+    print("Length   :", len(chunks[0]["text"]))
+
 embedder = Embedder()
+
 chunks = embedder.embed_documents(chunks)
+
+print("\n========== EMBEDDINGS ==========")
+print("Embedding Dimension:", len(chunks[0]["embedding"]))
+print("Total Embeddings   :", len(chunks))
+
 store = QdrantStore()
 
 store.create_collection()
 
 store.upload_chunks(chunks)
 
-# print(f"Created {len(chunks)} chunks.\n")
-# print("\nEmbedding Dimension:", len(chunks[0]["embedding"]))
+print("\n========== UPLOAD ==========")
+print(f"Uploaded {len(chunks)} vectors to Qdrant.")
+
 print("\nFinished uploading to Qdrant.")

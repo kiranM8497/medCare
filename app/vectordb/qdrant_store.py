@@ -3,7 +3,7 @@ from qdrant_client.models import Distance, VectorParams, PointStruct
 
 from app.config.settings import settings
 from app.utils.logger import get_logger
-
+import uuid
 logger = get_logger(__name__)
 
 client = QdrantClient(
@@ -46,7 +46,7 @@ class QdrantStore:
 
             points.append(
                 PointStruct(
-                    id=idx,
+                    id=str(uuid.uuid4()),
                     vector=chunk["embedding"],
                     payload={
                         "text": chunk["text"],

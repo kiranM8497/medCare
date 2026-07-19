@@ -1,0 +1,25 @@
+from app.retrieval.retriever import Retriever
+from app.reranker.reranker import Reranker
+
+
+class SearchService:
+
+    def __init__(self):
+
+        self.retriever = Retriever()
+        self.reranker = Reranker()
+
+    def search(self, query, retrieve_k=20, final_k=5):
+
+        retrieved = self.retriever.search(
+            query,
+            top_k=retrieve_k,
+        )
+
+        reranked = self.reranker.rerank(
+            query,
+            retrieved,
+            top_k=final_k,
+        )
+
+        return reranked

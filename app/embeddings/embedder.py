@@ -28,3 +28,12 @@ class Embedder:
             chunk["embedding"] = embedding.tolist()
 
         return chunks
+
+    def embed_query(self, query: str):
+
+        embedding = self.model.encode(
+            query,
+            normalize_embeddings=True,
+        )
+
+        return embedding.tolist()
