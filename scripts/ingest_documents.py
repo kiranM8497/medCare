@@ -2,6 +2,7 @@ from app.ingestion.loader import PDFLoader
 from app.ingestion.chunker import DocumentChunker
 from app.embeddings.embedder import Embedder
 from app.vectordb.qdrant_store import QdrantStore
+from app.vectordb.pgvector_store import PGVectorStore
 
 loader = PDFLoader()
 
@@ -41,7 +42,12 @@ store.create_collection()
 
 store.upload_chunks(chunks)
 
+pg = PGVectorStore()
+# print(type(chunks[0]))
+# print(chunks[0])
+pg.upload_chunks(chunks)
 print("\n========== UPLOAD ==========")
 print(f"Uploaded {len(chunks)} vectors to Qdrant.")
+print(f"Uploaded {len(chunks)} vectors to PostgreSQL.")
 
-print("\nFinished uploading to Qdrant.")
+print("\nFinished uploading documents.")

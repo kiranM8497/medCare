@@ -4,9 +4,9 @@ from app.reranker.reranker import Reranker
 
 class SearchService:
 
-    def __init__(self):
+    def __init__(self, retriever=None):
 
-        self.retriever = Retriever()
+        self.retriever = retriever or Retriever()
         self.reranker = Reranker()
 
     def search(self, query, retrieve_k=20, final_k=5):
