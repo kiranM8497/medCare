@@ -9,9 +9,9 @@ class HybridRetriever:
         self.dense = Retriever()
         self.bm25 = BM25Retriever()
 
-    def search(self, query, top_k=5):
+    def search(self, query, top_k=5, category=None):
 
-        dense_results = self.dense.search(query, top_k=top_k)
+        dense_results = self.dense.search(query, top_k=top_k, category=category)
         bm25_results = self.bm25.search(query, top_k=top_k)
 
         fusion_scores = {}

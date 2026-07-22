@@ -3,7 +3,8 @@ from app.services.rag_service import RAGService
 rag = RAGService()
 
 response = rag.ask(
-    "What is antibiotic stewardship?"
+    "What is antibiotic stewardship?",
+    category="clinical",
 )
 
 print("\nANSWER\n")
