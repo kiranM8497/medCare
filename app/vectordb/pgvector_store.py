@@ -50,30 +50,55 @@ class PGVectorStore:
 
         logger.info(f"Uploaded {len(chunks)} chunks to PostgreSQL")    
         
-    def search(self, query_embedding, top_k=20):
+    def search(self, query_embedding, top_k=20, category=None):
 
         embedding = "[" + ",".join(map(str, query_embedding)) + "]"
 
         with self.engine.connect() as conn:
 
-            result = conn.execute(
-                text("""
-                    SELECT
-                        id,
-                        text,
-                        file_name,
-                        category,
-                        page,
-                        embedding <=> CAST(:embedding AS vector) AS distance
-                    FROM document_chunks
-                    ORDER BY embedding <=> CAST(:embedding AS vector)
-                    LIMIT :top_k
-                """),
-                {
-                    "embedding": embedding,
-                    "top_k": top_k,
-                },
-            )
+            if category:
+
+                result = conn.execute(
+                    text("""
+                        SELECT
+                            id,
+                            text,
+                            file_name,
+                            category,
+                            page,
+                            embedding <=> CAST(:embedding AS vector) AS distance
+                        FROM document_chunks
+                        WHERE category = :category
+                        ORDER BY embedding <=> CAST(:embedding AS vector)
+                        LIMIT :top_k
+                    """),
+                    {
+                        "embedding": embedding,
+                        "category": category,
+                        "top_k": top_k,
+                    },
+                )
+
+            else:
+
+                result = conn.execute(
+                    text("""
+                        SELECT
+                            id,
+                            text,
+                            file_name,
+                            category,
+                            page,
+                            embedding <=> CAST(:embedding AS vector) AS distance
+                        FROM document_chunks
+                        ORDER BY embedding <=> CAST(:embedding AS vector)
+                        LIMIT :top_k
+                    """),
+                    {
+                        "embedding": embedding,
+                        "top_k": top_k,
+                    },
+                )
 
             return result.mappings().all()    
         

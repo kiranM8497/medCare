@@ -10,11 +10,11 @@ class PGVectorRetriever:
         self.embedder = Embedder()
         self.store = PGVectorStore()
 
-    def search(self, query, top_k=5):
+    def search(self, query, top_k=5, category=None):
 
         query_vector = self.embedder.embed_query(query)
 
-        results = self.store.search(query_vector, top_k)
+        results = self.store.search(query_vector, top_k,category)
 
         retrieved = []
 
